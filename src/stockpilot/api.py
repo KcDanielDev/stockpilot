@@ -72,18 +72,18 @@ async def lifespan(_: FastAPI):
     yield
 
 
-@app.get("/", include_in_schema=False)
-def dashboard() -> FileResponse:
-    """Serve the browser dashboard."""
-    return FileResponse(Path(__file__).parent / "static" / "index.html")
-
-
 app = FastAPI(
     title="StockPilot API",
     version="1.1.0",
     description="Local inventory records, demand analysis, and replenishment recommendations.",
     lifespan=lifespan,
 )
+
+
+@app.get("/", include_in_schema=False)
+def dashboard() -> FileResponse:
+    """Serve the browser dashboard."""
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
 class ProductInput(BaseModel):
