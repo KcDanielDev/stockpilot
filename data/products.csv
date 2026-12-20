@@ -1,0 +1,5 @@
+sku,name,current_stock,lead_time_days,target_cover_days,service_level_z,unit_cost
+SKU-1001,Premium Rice 5kg,18,5,14,1.65,8500
+SKU-1002,Vegetable Oil 1L,42,4,12,1.65,3200
+SKU-1003,Tomato Paste 400g,9,7,14,1.65,1800
+SKU-1004,Detergent 1kg,75,6,14,1.65,2500
