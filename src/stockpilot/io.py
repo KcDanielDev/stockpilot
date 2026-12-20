@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .models import InventoryResult, Product
 
+
 def load_products(path: str | Path) -> list[Product]:
     with Path(path).open(newline="", encoding="utf-8-sig") as handle:
         return [Product(row["sku"].strip(), row["name"].strip(), int(row["current_stock"]),
