@@ -1,9 +1,10 @@
 """Demand forecasting and replenishment calculations."""
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import date, timedelta
 from math import ceil, sqrt
 from statistics import pstdev
-from typing import Iterable
+
 from .models import InventoryResult, Product
 
 def _daily_series(rows: Iterable[dict], sku: str) -> list[float]:
