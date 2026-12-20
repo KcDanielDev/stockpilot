@@ -1,6 +1,7 @@
 """CSV input/output helpers."""
 import csv
 from pathlib import Path
+
 from .models import InventoryResult, Product
 
 def load_products(path: str | Path) -> list[Product]:
