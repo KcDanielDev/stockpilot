@@ -22,12 +22,20 @@ from .models import Product
 DATABASE_PATH = Path(os.getenv("STOCKPILOT_DB", "stockpilot.db"))
 
 
-def connect() -> sqlite3.Connection:
-    """Open a connection with row access and foreign-key enforcement."""
+@contextmanager
+def connect():
+    """Yield a configured connection and always close it after the transaction."""
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
-    return connection
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
 
 
 def initialize_database() -> None:
