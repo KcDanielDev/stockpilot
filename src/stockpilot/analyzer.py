@@ -1,6 +1,6 @@
 """Demand forecasting and replenishment calculations."""
-from collections.abc import Iterable
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import date, timedelta
 from math import ceil, sqrt
 from statistics import pstdev
