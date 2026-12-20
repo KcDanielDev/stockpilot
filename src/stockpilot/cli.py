@@ -1,5 +1,6 @@
 """Command-line interface."""
 import argparse
+
 from .analyzer import analyze_inventory
 from .io import load_products, load_sales, write_report
 
