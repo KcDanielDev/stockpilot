@@ -22,6 +22,9 @@ stockpilot-api = "stockpilot.api:run"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+stockpilot = ["static/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
