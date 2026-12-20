@@ -34,7 +34,7 @@ pip install -e ".[api,dev]"
 stockpilot-api
 ```
 
-Open the interactive API documentation at http://127.0.0.1:8000/docs.
+Open the browser dashboard at http://127.0.0.1:8000/ and the interactive API documentation at http://127.0.0.1:8000/docs. The dashboard lets you add products, record sales, refresh forecasts, and review stock risk and suggested order quantities.
 
 The API stores records in `stockpilot.db` in the current working directory by default. Set `STOCKPILOT_DB` to choose another database file.
 
