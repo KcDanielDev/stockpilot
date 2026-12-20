@@ -4,6 +4,7 @@ Run with: stockpilot-api
 The API is intended for local development and is not authenticated.
 Do not expose it to an untrusted network.
 """
+
 from __future__ import annotations
 
 import os
