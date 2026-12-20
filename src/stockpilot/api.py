@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, status
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from .analyzer import analyze_inventory
@@ -69,6 +70,12 @@ def initialize_database() -> None:
 async def lifespan(_: FastAPI):
     initialize_database()
     yield
+
+
+@app.get("/", include_in_schema=False)
+def dashboard() -> FileResponse:
+    """Serve the browser dashboard."""
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
 app = FastAPI(
