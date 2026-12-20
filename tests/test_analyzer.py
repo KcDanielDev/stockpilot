@@ -1,6 +1,7 @@
 from stockpilot.analyzer import analyze_inventory, analyze_product, weighted_moving_average
 from stockpilot.models import Product
 
+
 def test_weighted_moving_average_weights_recent_values_more():
     assert weighted_moving_average([1, 3], 2) == 7 / 3
 
