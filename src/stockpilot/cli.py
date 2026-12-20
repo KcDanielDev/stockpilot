@@ -4,6 +4,7 @@ import argparse
 from .analyzer import analyze_inventory
 from .io import load_products, load_sales, write_report
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="stockpilot", description="Inventory analysis and reorder planning")
     sub = parser.add_subparsers(dest="command", required=True)
