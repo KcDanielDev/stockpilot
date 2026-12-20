@@ -7,10 +7,10 @@ Do not expose it to an untrusted network.
 
 from __future__ import annotations
 
-import os
-import sqlite3
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
+import os
+import sqlite3
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, status
